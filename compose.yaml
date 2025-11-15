@@ -1,0 +1,54 @@
+services:
+  primary:
+    build: ./services/primary
+    container_name: dns_primary
+    ports:
+      - "5300:53/udp"
+      - "5300:53/tcp"
+    volumes:
+      - ./services/primary/zones:/etc/dns/zones
+      - ./services/primary/conf:/etc/dns/conf
+    networks:
+      - dns_net
+
+  secondary:
+    build: ./services/secondary
+    container_name: dns_secondary
+    ports:
+      - "5301:53/udp"
+      - "5301:53/tcp"
+    volumes:
+      - ./services/secondary/conf:/etc/dns/conf
+      - ./services/secondary/zones:/etc/dns/zones
+    depends_on:
+      - primary
+    networks:
+      - dns_net
+
+  gatekeeper:
+    build: ./services/gatekeeper
+    container_name: dns_gatekeeper
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+    depends_on:
+      - primary
+      - secondary
+    networks:
+      - dns_net
+
+  attacker:
+    build: ./services/attacker
+    container_name: dns_attacker
+    depends_on:
+      - gatekeeper
+    networks:
+      dns_net:
+        ipv4_address: 172.25.0.89
+
+networks:
+  dns_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16
