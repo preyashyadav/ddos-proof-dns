@@ -1,3 +1,5 @@
+version: "3.9"
+
 services:
   primary:
     build: ./services/primary
@@ -5,11 +7,19 @@ services:
     ports:
       - "5300:53/udp"
       - "5300:53/tcp"
+      - "8080:8080"
     volumes:
-      - ./services/primary/zones:/etc/dns/zones
-      - ./services/primary/conf:/etc/dns/conf
+      - ./services/primary/conf/named.conf.options:/etc/bind/named.conf.options
+      - ./services/primary/conf/named.conf.local:/etc/bind/named.conf.local
+      - ./services/primary/zones:/etc/bind/zones
     networks:
-      - dns_net
+      dns_net:
+        ipv4_address: 172.25.0.10
+    healthcheck:
+      test: ["CMD", "dig", "@localhost", "testdomain.com", "+short"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
 
   secondary:
     build: ./services/secondary
@@ -17,13 +27,22 @@ services:
     ports:
       - "5301:53/udp"
       - "5301:53/tcp"
+      - "8081:8080"
     volumes:
-      - ./services/secondary/conf:/etc/dns/conf
-      - ./services/secondary/zones:/etc/dns/zones
+      - ./services/secondary/conf/named.conf.options:/etc/bind/named.conf.options
+      - ./services/secondary/conf/named.conf.local:/etc/bind/named.conf.local
+      - ./services/secondary/zones:/etc/bind/zones
     depends_on:
-      - primary
+      primary:
+        condition: service_healthy
     networks:
-      - dns_net
+      dns_net:
+        ipv4_address: 172.25.0.11
+    healthcheck:
+      test: ["CMD", "dig", "@localhost", "testdomain.com", "+short"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
 
   gatekeeper:
     build: ./services/gatekeeper
@@ -31,11 +50,30 @@ services:
     ports:
       - "53:53/udp"
       - "53:53/tcp"
+      - "9090:8081"
+    depends_on:
+      primary:
+        condition: service_healthy
+      secondary:
+        condition: service_healthy
+    networks:
+      dns_net:
+
+  dashboard:
+    build: ./services/dashboard
+    container_name: dns_dashboard
+    ports:
+      - "8088:8080"
+    environment:
+      - PRIMARY_USER_URL=http://primary:8080
+      - SECONDARY_USER_URL=http://secondary:8080
+      - GATEKEEPER_METRICS_URL=http://gatekeeper:8081/metrics
     depends_on:
       - primary
       - secondary
+      - gatekeeper
     networks:
-      - dns_net
+      dns_net:
 
   attacker:
     build: ./services/attacker

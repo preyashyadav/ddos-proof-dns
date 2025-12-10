@@ -1,0 +1,17 @@
+$TTL 60
+
+@   IN  SOA ns1.testdomain.com. admin.testdomain.com. (
+        2025120804 ; serial
+        3600       ; refresh
+        900        ; retry
+        604800     ; expire
+        60         ; minimum
+)
+
+    IN  NS  ns1.testdomain.com.
+
+ns1 IN  A   10.0.0.10   ; dummy IP, just for testing
+
+@    IN  A   1.2.3.4
+www  IN  A   1.2.3.4
+api  IN  A   1.2.3.5

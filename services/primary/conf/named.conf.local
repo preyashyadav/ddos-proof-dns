@@ -1,0 +1,8 @@
+zone "testdomain.com" {
+    type master;
+    file "/etc/bind/zones/testdomain.com.zone";
+
+    allow-transfer { 172.25.0.11; };
+    also-notify { 172.25.0.11; };
+    notify yes;
+};

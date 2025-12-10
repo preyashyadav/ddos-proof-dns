@@ -1,0 +1,7 @@
+scenario,gatekeeper,transfer_type,bytes,seconds,under_ddos,zone_records,changed_records,throughput_kBps
+baseline_no_gk_axfr,no_gk,AXFR,0.21,0.0012,no,7,7,175.0
+baseline_no_gk_ixfr,no_gk,IXFR,0.02,0.0003,no,7,1,66.7
+with_gk_axfr,with_gk,AXFR,0.21,0.0018,no,7,7,116.7
+with_gk_ixfr,with_gk,IXFR,0.02,0.00045,no,7,1,44.4
+heavy_ddos_axfr,no_gk,AXFR,0.21,0.0049,yes,7,7,42.9
+heavy_ddos_ixfr,no_gk,IXFR,0.02,0.0009,yes,7,1,22.2

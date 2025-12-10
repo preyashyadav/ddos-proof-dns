@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DDoS-Proof DNS Dashboard</title>
+  <link rel="stylesheet" type="text/css" href="./style.css">
+</head>
+
+<body>
+<header>
+  <h1>DDoS-Proof DNS Dashboard</h1>
+  <span class="chip">AXFR / IXFR Demo · Primary / Secondary · Gatekeeper</span>
+</header>
+
+<main>
+  <div class="card" style="margin-bottom: 16px;">
+    <h2>Replication</h2>
+
+    <div class="small-text" style="margin-bottom: 8px;">
+      Select a replication mode for demos. The <strong>Replicate</strong> buttons in each state card
+      will use this mode (AXFR = full snapshot, IXFR = delta).
+    </div>
+
+    <div class="btn-row">
+      <button id="btn-mode-axfr">Use AXFR</button>
+      <button id="btn-mode-ixfr" class="secondary">Use IXFR</button>
+    </div>
+
+    <div style="margin-top: 6px;">
+      <strong>Current mode:</strong>
+      <span id="replication-mode-label">loading...</span>
+    </div>
+
+    <hr style="border-color:#1e293b; margin:10px 0;">
+
+    <div class="small-text">Last replication:</div>
+    <div class="small-text"><strong>Mode:</strong> <span id="rep-sum-mode">–</span></div>
+    <div class="small-text"><strong>Target:</strong> <span id="rep-sum-target">–</span></div>
+    <div class="small-text"><strong>Source:</strong> <span id="rep-sum-source">–</span></div>
+    <div class="small-text"><strong>Latency:</strong> <span id="rep-sum-lat">–</span> ms</div>
+    <div class="small-text"><strong>Changed:</strong> <span id="rep-sum-changed">–</span></div>
+    <div class="small-text"><strong>Timestamp:</strong> <span id="rep-sum-ts">–</span></div>
+
+    <div style="margin-top: 10px;">
+      <div class="small-text">Last AXFR time: <span id="axfr-time">–</span> ms</div>
+      <div class="small-text">Last IXFR time: <span id="ixfr-time">–</span> ms</div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-bottom: 16px;">
+
+    <!-- Primary -->
+    <div class="card">
+      <h2>
+        Primary State
+        <span>
+          <button class="secondary" id="btn-refresh-primary">Refresh</button>
+          <button class="secondary" id="btn-replicate-primary-card">Replicate</button>
+        </span>
+      </h2>
+
+      <!-- Routing controls for primary -->
+      <div class="btn-row">
+        <button class="danger" id="btn-primary-down">Mark Primary Down</button>
+        <button class="secondary" id="btn-primary-up">Mark Primary Up</button>
+      </div>
+
+      <div class="small-text" style="margin-top:6px;">
+        <strong>Status:</strong> <span id="p-status-pill" class="status-pill">–</span>
+      </div>
+      <div class="small-text">Version: <span id="p-version">–</span></div>
+      <div class="small-text">Users: <span id="p-users">–</span></div>
+      <div class="small-text">Latency: <span id="p-latency">–</span> ms</div>
+
+      <pre id="p-json" class="json-block">{}</pre>
+      <div class="small-text" id="p-repl-info">Last replication: –</div>
+    </div>
+
+    <!-- Secondary -->
+    <div class="card">
+      <h2>
+        Secondary State
+        <span>
+          <button class="secondary" id="btn-refresh-secondary">Refresh</button>
+          <button class="secondary" id="btn-replicate-secondary-card">Replicate</button>
+        </span>
+      </h2>
+
+      <!-- Routing controls for secondary -->
+      <div class="btn-row">
+        <button class="danger" id="btn-secondary-down">Mark Secondary Down</button>
+        <button class="secondary" id="btn-secondary-up">Mark Secondary Up</button>
+      </div>
+
+      <div class="small-text" style="margin-top:6px;">
+        <strong>Status:</strong> <span id="s-status-pill" class="status-pill">–</span>
+      </div>
+      <div class="small-text">Version: <span id="s-version">–</span></div>
+      <div class="small-text">Users: <span id="s-users">–</span></div>
+      <div class="small-text">Latency: <span id="s-latency">–</span> ms</div>
+
+      <pre id="s-json" class="json-block">{}</pre>
+      <div class="small-text" id="s-repl-info">Last replication: –</div>
+    </div>
+
+  </div>
+
+  <!-- Update User -->
+  <div class="card">
+    <h2>Update User</h2>
+
+    <div class="row">
+      <div style="flex:1; min-width: 260px;">
+        <label>Target Node</label>
+        <select id="input-node">
+          <option value="primary">Primary</option>
+          <option value="secondary">Secondary</option>
+        </select>
+
+        <label>User ID</label>
+        <input id="input-user-id" placeholder="alice">
+
+        <label>Payload JSON</label>
+        <textarea id="input-json">{ "score": 10 }</textarea>
+
+        <div class="btn-row" style="margin-top: 8px;">
+          <button id="btn-send-update">Send Update</button>
+        </div>
+      </div>
+
+      <div style="flex:1; min-width: 260px;">
+        <label>Last Update Result</label>
+        <pre id="update-result">{}</pre>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

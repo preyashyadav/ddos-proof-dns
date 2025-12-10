@@ -2,16 +2,3 @@
 __pycache__/
 *.pyc
 services/*/zones/*.db
-
-
-# 1) Make gatekeeper run Python unbuffered
-awk '1; /CMD \["python", "app.py"\]/ {print "CMD [\"python\",\"-u\",\"app.py\"]"; next} /CMD \["python","app.py"\]/ {print "CMD [\"python\",\"-u\",\"app.py\"]"; next} ' \
-  services/gatekeeper/Dockerfile | sed 's/CMD \[\"python\", *\"app.py\"\]//g' > /tmp/GK.Dockerfile && \
-mv /tmp/GK.Dockerfile services/gatekeeper/Dockerfile
-
-# 2) Rebuild and restart only the gatekeeper
-docker-compose -f compose.yaml build gatekeeper
-docker-compose -f compose.yaml up -d gatekeeper
-
-# 3) Show recent logs (non-follow)
-docker logs dns_gatekeeper --tail 50

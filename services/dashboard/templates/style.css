@@ -1,0 +1,138 @@
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #0b1120;
+    color: #e5e7eb;
+}
+header {
+    padding: 16px 24px;
+    background: #020617;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h1 {
+    font-size: 20px;
+    margin: 0;
+}
+.chip {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #1e293b;
+    color: #e5e7eb;
+}
+main {
+    padding: 16px 24px 32px;
+}
+.row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.card {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 12px 14px;
+    flex: 1;
+    min-width: 260px;
+}
+.card h2 {
+    font-size: 16px;
+    margin: 0 0 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+button {
+    background: #1d4ed8;
+    border: none;
+    border-radius: 999px;
+    color: white;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+button.secondary {
+    background: #111827;
+    border: 1px solid #374151;
+}
+button.danger {
+    background: #b91c1c;
+}
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+pre {
+    background: #020617;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 11px;
+    max-height: 220px;
+    overflow: auto;
+    border: 1px solid #111827;
+    white-space: pre;
+}
+.axfr-highlight {
+    background: rgba(37, 99, 235, 0.18);
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.8);
+    transition: background-color 0.8s ease;
+}
+.ixfr-field-highlight {
+    background: rgba(22, 163, 74, 0.22);
+    border-radius: 3px;
+    padding: 1px 3px;
+}
+.small-text {
+    font-size: 11px;
+    color: #9ca3af;
+}
+.status-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+}
+.status-ok {
+    background: rgba(16,185,129,0.15);
+    color: #6ee7b7;
+}
+.status-bad {
+    background: rgba(239,68,68,0.15);
+    color: #fecaca;
+}
+
+/* ✅ Make inputs consistent with cards */
+input,
+textarea,
+select {
+    width: 100%;
+    box-sizing: border-box;
+    background: #020617;
+    border-radius: 8px;
+    border: 1px solid #1e293b;
+    color: #e5e7eb;
+    padding: 6px 8px;
+    font-size: 12px;
+    font-family: inherit;
+}
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+label {
+    display: block;
+    font-size: 12px;
+    margin: 6px 0 2px;
+    color: #9ca3af;
+}
